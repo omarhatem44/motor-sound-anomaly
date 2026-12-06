@@ -1,0 +1,30 @@
+# Default configuration. Every value here equals the built-in default in
+# src/motorsound/config.py (a test checks this). Copy the file and change only
+# what you need: missing keys fall back to the defaults.
+
+audio:
+  sample_rate: 16000   # Hz; all audio is resampled to this
+  window_s: 1.0        # analysis window length
+  hop_s: 0.5           # step between windows (50% overlap)
+  channel: null        # null = average channels; 0..7 = pick one MIMII mic
+
+features:
+  n_mels: 64
+  n_fft: 1024
+  hop_length: 512
+  fmin: 20.0
+  fmax: null           # null = Nyquist (8 kHz)
+
+model:
+  std_floor_mel_db: 1.0        # minimum std per log-mel band
+  std_floor_rms_db: 1.0        # minimum std for loudness
+  std_floor_centroid_khz: 0.1  # minimum std for spectral centroid
+  threshold_quantile: 0.99     # threshold = this quantile of held-out healthy scores
+  threshold_margin: 1.1        # ... times this safety margin
+  val_fraction: 0.2            # share of healthy recordings held out for the threshold
+
+alert:
+  ema_alpha: 0.3        # EMA weight of the newest window
+  on_ratio: 1.0         # smoothed score / threshold that raises FAULT
+  off_ratio: 0.8        # ... and that clears it (hysteresis)
+  min_consecutive: 2    # windows in a row before the state changes

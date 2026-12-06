@@ -1,0 +1,56 @@
+{
+  "dataset": "data/synthetic",
+  "config": {
+    "audio": {
+      "sample_rate": 16000,
+      "window_s": 1.0,
+      "hop_s": 0.5,
+      "channel": null
+    },
+    "features": {
+      "n_mels": 64,
+      "n_fft": 1024,
+      "hop_length": 512,
+      "fmin": 20.0,
+      "fmax": null
+    },
+    "model": {
+      "std_floor_mel_db": 1.0,
+      "std_floor_rms_db": 1.0,
+      "std_floor_centroid_khz": 0.1,
+      "threshold_quantile": 0.99,
+      "threshold_margin": 1.1,
+      "val_fraction": 0.2
+    },
+    "alert": {
+      "ema_alpha": 0.3,
+      "on_ratio": 1.0,
+      "off_ratio": 0.8,
+      "min_consecutive": 2
+    }
+  },
+  "results": [
+    {
+      "name": "motor/id_00",
+      "n_train": 90,
+      "n_test_normal": 30,
+      "n_test_abnormal": 30,
+      "auc": 0.9155555555555556,
+      "pauc": 0.8947368421052633,
+      "alarm_tpr": 0.7333333333333333,
+      "alarm_fpr": 0.0,
+      "threshold": 1.833422064781189
+    },
+    {
+      "name": "motor/id_02",
+      "n_train": 90,
+      "n_test_normal": 30,
+      "n_test_abnormal": 30,
+      "auc": 0.9788888888888889,
+      "pauc": 0.9649122807017544,
+      "alarm_tpr": 0.9,
+      "alarm_fpr": 0.0,
+      "threshold": 1.4779329299926758
+    }
+  ]
+}
